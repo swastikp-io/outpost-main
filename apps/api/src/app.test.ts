@@ -179,24 +179,24 @@ describe("@outpost/api foundation", () => {
     expect(res.status).toBe(413);
   });
 
-  it("validates render.yaml service configuration, strict web build, and secret hygiene", () => {
+  it("validates Vercel service configuration, strict web build, and secret hygiene", () => {
     const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-    const renderYaml = fs.readFileSync(path.join(repoRoot, "render.yaml"), "utf8");
+    const apiVercel = fs.readFileSync(path.join(repoRoot, "apps/api/vercel.json"), "utf8");
+    const agentsVercel = fs.readFileSync(path.join(repoRoot, "apps/agents/vercel.json"), "utf8");
+    const webVercel = fs.readFileSync(path.join(repoRoot, "apps/web/vercel.json"), "utf8");
     const gitignore = fs.readFileSync(path.join(repoRoot, ".gitignore"), "utf8");
     const envExample = fs.readFileSync(path.join(repoRoot, ".env.example"), "utf8");
 
-    expect(renderYaml).toContain("name: outpost-api");
-    expect(renderYaml).toContain("startCommand: node apps/api/dist/index.js");
-    expect(renderYaml).toContain("name: outpost-agents");
-    expect(renderYaml).toContain(
-      "startCommand: uvicorn outpost_agents.main:app --host 0.0.0.0 --port $PORT",
-    );
-    expect(renderYaml).toContain("name: outpost-web");
-    expect(renderYaml).toContain("staticPublishPath: apps/web/dist");
-    expect(renderYaml).toContain("pnpm --filter @outpost/web build:deploy");
-    expect(renderYaml).toContain("OUTPOST_STRICT_WEB_ENV");
-    expect(renderYaml).toContain("property: hostport");
-    expect(renderYaml).toContain("healthCheckPath: /healthz");
+    expect(fs.existsSync(path.join(repoRoot, "render.yaml"))).toBe(false);
+    expect(fs.existsSync(path.join(repoRoot, "apps/api/api/index.mjs"))).toBe(true);
+    expect(fs.existsSync(path.join(repoRoot, "apps/agents/api/index.py"))).toBe(true);
+    expect(fs.existsSync(path.join(repoRoot, "apps/agents/requirements.txt"))).toBe(true);
+
+    expect(apiVercel).toContain("pnpm --filter @outpost/api build");
+    expect(apiVercel).toContain("/api/index");
+    expect(agentsVercel).toContain("/api/index");
+    expect(webVercel).toContain("pnpm --filter @outpost/web build:deploy");
+    expect(webVercel).toContain('"outputDirectory": "dist"');
 
     // Ensure .gitignore blocks real env files while allowing .env.example.
     expect(gitignore).toMatch(/^\.env$/m);

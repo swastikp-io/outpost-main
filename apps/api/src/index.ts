@@ -215,7 +215,7 @@ function isDirectEntrypoint(): boolean {
 if (isDirectEntrypoint()) {
   // Local development keeps server secrets in the repo-root .env (see
   // docs/onboarding.md §6). Load it without overriding variables already
-  // present in the process environment (e.g. injected by Render).
+  // present in the process environment (e.g. injected by Vercel).
   try {
     process.loadEnvFile(
       path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..", ".env"),

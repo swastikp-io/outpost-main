@@ -31,7 +31,6 @@ Outpost/
 │   ├── roadmap.md
 │   └── adrs/
 ├── scripts/
-├── render.yaml
 ├── pnpm-workspace.yaml
 ├── package.json
 └── tsconfig.base.json
@@ -68,7 +67,7 @@ Run from repository root:
 - `pnpm test:agents` — Pytest suite in `apps/agents`
 - `pwsh -File scripts/verify.ps1` (or `pnpm verify`) — Full verification suite
 - `pnpm audit --prod` — Production dependency vulnerabilities (must stay clean; dev-only advisories tracked in `docs/SECURITY.md`)
-- Production deployment: `render.yaml` + [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md); env vars in [docs/ENVIRONMENT_VARIABLES.md](docs/ENVIRONMENT_VARIABLES.md). Never mark an integration verified without evidence (see `docs/CLAUDE_INTEGRATION.md` status table).
+- Production deployment: Vercel configs (`apps/*/vercel.json`) + [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md); env vars in [docs/ENVIRONMENT_VARIABLES.md](docs/ENVIRONMENT_VARIABLES.md). Never mark an integration verified without evidence (see `docs/CLAUDE_INTEGRATION.md` status table).
 
 ## 6. Phase Protocol
 

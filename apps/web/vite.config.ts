@@ -6,10 +6,12 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 
 function outpostFrontendEnvPlugin(): Plugin {
   // Vite CLI itself sets NODE_ENV="production" before loading vite.config.ts, so
-  // strict deployed-URL checks trigger on Render/explicit deploy builds rather
+  // strict deployed-URL checks trigger on Vercel/explicit deploy builds rather
   // than breaking local `pnpm build` when staging URLs are not set.
   const strictDeployBuild =
-    process.env.OUTPOST_STRICT_WEB_ENV === "true" || process.env.RENDER === "true";
+    process.env.OUTPOST_STRICT_WEB_ENV === "true" ||
+    process.env.VERCEL === "1" ||
+    process.env.VERCEL === "true";
 
   let resolvedEnv: Record<string, string | undefined> = { ...process.env };
 

@@ -52,7 +52,7 @@ Claude Desktop's user subscription is the reasoning and language-generation laye
 
 ## Production Deployment
 
-Production runs on Render (`render.yaml` blueprint: API+MCP web service, private Python specialists service, static dashboard) with hosted Supabase (Postgres + Auth). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the deploy checklist, [docs/ENVIRONMENT_VARIABLES.md](docs/ENVIRONMENT_VARIABLES.md) for every required variable, [docs/SECURITY.md](docs/SECURITY.md) for the security audit posture, and [docs/OPERATIONS.md](docs/OPERATIONS.md) for runbooks. No deployment has been performed from the development environment — first-deploy steps and outstanding manual verifications are listed in `docs/DEPLOYMENT.md` §§1–3.
+Production runs on Vercel (`apps/api`, `apps/agents`, and `apps/web` as three Vercel projects) with hosted Supabase (Postgres + Auth). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the deploy checklist, [docs/ENVIRONMENT_VARIABLES.md](docs/ENVIRONMENT_VARIABLES.md) for every required variable, [docs/SECURITY.md](docs/SECURITY.md) for the security audit posture, and [docs/OPERATIONS.md](docs/OPERATIONS.md) for runbooks. No deployment has been performed from the development environment — first-deploy steps and outstanding manual verifications are listed in `docs/DEPLOYMENT.md` §§1–3.
 
 ## Documentation
 
