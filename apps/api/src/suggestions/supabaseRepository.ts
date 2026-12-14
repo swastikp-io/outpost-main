@@ -5,6 +5,7 @@ import {
   type SuggestionListFilter,
   type WorkspaceRole,
 } from "@outpost/shared";
+import { toIsoTimestamp, toNullableIsoTimestamp } from "../timestamps.js";
 import type {
   SuggestionAuditRecord,
   SuggestionRepository,
@@ -32,15 +33,6 @@ interface SuggestionRow {
   completed_at: string | null;
   created_at: string;
   updated_at: string;
-}
-
-function toIsoTimestamp(value: string): string {
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? value : parsed.toISOString();
-}
-
-function toNullableIsoTimestamp(value: string | null): string | null {
-  return value ? toIsoTimestamp(value) : null;
 }
 
 function toSuggestion(row: SuggestionRow): Suggestion {

@@ -12,6 +12,7 @@ import {
   type WorkflowTask,
   type WorkspaceRole,
 } from "@outpost/shared";
+import { toIsoTimestamp, toNullableIsoTimestamp } from "../timestamps.js";
 import type {
   WorkflowAuditEntry,
   WorkflowOutcomeRecord,
@@ -77,10 +78,10 @@ function toRun(row: RunRow): WorkflowRun {
     maxAttemptsPerTask: row.max_attempts_per_task ?? 2,
     createdBy: row.created_by,
     errorMessage: row.error_message,
-    startedAt: row.started_at,
-    finishedAt: row.finished_at,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
+    startedAt: toNullableIsoTimestamp(row.started_at),
+    finishedAt: toNullableIsoTimestamp(row.finished_at),
+    createdAt: toIsoTimestamp(row.created_at),
+    updatedAt: toIsoTimestamp(row.updated_at),
   });
 }
 
@@ -97,10 +98,10 @@ function toTask(row: TaskRow): WorkflowTask {
     output: row.output ?? null,
     attempts: row.attempts,
     errorMessage: row.error_message,
-    startedAt: row.started_at,
-    finishedAt: row.finished_at,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
+    startedAt: toNullableIsoTimestamp(row.started_at),
+    finishedAt: toNullableIsoTimestamp(row.finished_at),
+    createdAt: toIsoTimestamp(row.created_at),
+    updatedAt: toIsoTimestamp(row.updated_at),
   });
 }
 
@@ -112,7 +113,7 @@ function toAuditLog(row: AuditRow): WorkflowAuditLog {
     actorUserId: row.actor_user_id,
     action: row.action,
     metadata: row.metadata,
-    createdAt: row.created_at,
+    createdAt: toIsoTimestamp(row.created_at),
   });
 }
 

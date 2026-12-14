@@ -8,6 +8,7 @@ import {
   type ContentVersion,
   type WorkspaceRole,
 } from "@outpost/shared";
+import { toIsoTimestamp, toNullableIsoTimestamp } from "../timestamps.js";
 import type { ContentMutation, ContentRepository, ResolvedMembership } from "./repository.js";
 
 interface ContentRow {
@@ -50,14 +51,14 @@ function toItem(row: ContentRow): ContentItem {
     body: row.body,
     contentType: row.content_type,
     status: row.status,
-    approvedAt: row.approved_at,
+    approvedAt: toNullableIsoTimestamp(row.approved_at),
     approvedBy: row.approved_by,
     sourceConversationId: row.source_conversation_id,
     campaignReference: row.campaign_reference,
     currentVersion: row.current_version,
     createdBy: row.created_by,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
+    createdAt: toIsoTimestamp(row.created_at),
+    updatedAt: toIsoTimestamp(row.updated_at),
   });
 }
 
@@ -72,7 +73,7 @@ function toVersion(row: VersionRow): ContentVersion {
     status: row.status,
     changeNote: row.change_note,
     createdBy: row.created_by,
-    createdAt: row.created_at,
+    createdAt: toIsoTimestamp(row.created_at),
   });
 }
 

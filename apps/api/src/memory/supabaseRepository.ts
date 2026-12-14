@@ -5,6 +5,7 @@ import {
   type MemorySearchInput,
   type WorkspaceRole,
 } from "@outpost/shared";
+import { toIsoTimestamp, toNullableIsoTimestamp } from "../timestamps.js";
 import type { MemoryAuditRecord, MemoryRepository, MemoryTenant } from "./repository.js";
 
 interface MemoryRow {
@@ -38,12 +39,12 @@ function toEntry(row: MemoryRow): CompanyMemoryEntry {
     approvalStatus: row.approval_status,
     supersedesId: row.supersedes_id,
     supersededBy: row.superseded_by,
-    lastAccessedAt: row.last_accessed_at,
-    expirationAt: row.expiration_at,
-    archivedAt: row.archived_at,
+    lastAccessedAt: toNullableIsoTimestamp(row.last_accessed_at),
+    expirationAt: toNullableIsoTimestamp(row.expiration_at),
+    archivedAt: toNullableIsoTimestamp(row.archived_at),
     createdBy: row.created_by,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at,
+    createdAt: toIsoTimestamp(row.created_at),
+    updatedAt: toIsoTimestamp(row.updated_at),
   });
 }
 

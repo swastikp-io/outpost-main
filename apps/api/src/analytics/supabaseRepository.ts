@@ -19,6 +19,7 @@ import {
   type WorkflowOutcome,
   type WorkspaceRole,
 } from "@outpost/shared";
+import { normalizeTimestamp } from "../timestamps.js";
 import type {
   AnalyticsAuditRecord,
   AnalyticsPageResult,
@@ -45,8 +46,8 @@ function toProject(r: Row): MarketingProject {
     expectedOutcome: r.expected_outcome,
     actualOutcome: r.actual_outcome,
     createdBy: r.created_by,
-    createdAt: r.created_at,
-    updatedAt: r.updated_at,
+    createdAt: normalizeTimestamp(r.created_at),
+    updatedAt: normalizeTimestamp(r.updated_at),
   });
 }
 function projectColumns(p: MarketingProject): Record<string, unknown> {
@@ -90,8 +91,8 @@ function toExperiment(r: Row): MarketingExperiment {
     nextAction: r.next_action,
     priorityScore: r.priority_score === null ? null : Number(r.priority_score),
     createdBy: r.created_by,
-    createdAt: r.created_at,
-    updatedAt: r.updated_at,
+    createdAt: normalizeTimestamp(r.created_at),
+    updatedAt: normalizeTimestamp(r.updated_at),
   });
 }
 function experimentColumns(e: MarketingExperiment): Record<string, unknown> {
@@ -127,8 +128,8 @@ function toVariant(r: Row): ExperimentVariant {
     description: r.description,
     visitors: r.visitors,
     conversions: r.conversions,
-    createdAt: r.created_at,
-    updatedAt: r.updated_at,
+    createdAt: normalizeTimestamp(r.created_at),
+    updatedAt: normalizeTimestamp(r.updated_at),
   });
 }
 function variantColumns(v: ExperimentVariant, e: MarketingExperiment): Record<string, unknown> {
@@ -158,7 +159,7 @@ function toResult(r: Row): ExperimentResult {
     significant: r.significant,
     sampleSize: r.sample_size,
     method: r.method,
-    createdAt: r.created_at,
+    createdAt: normalizeTimestamp(r.created_at),
   });
 }
 function toMetric(r: Row): MarketingMetric {
@@ -179,8 +180,8 @@ function toMetric(r: Row): MarketingMetric {
     dataKind: r.data_kind,
     completeness: r.completeness,
     recordedBy: r.recorded_by,
-    createdAt: r.created_at,
-    updatedAt: r.updated_at,
+    createdAt: normalizeTimestamp(r.created_at),
+    updatedAt: normalizeTimestamp(r.updated_at),
   });
 }
 function metricColumns(m: MarketingMetric): Record<string, unknown> {
@@ -221,8 +222,8 @@ function toChannel(r: Row): ChannelPerformance {
     revenue: num("revenue"),
     source: r.source,
     dataKind: r.data_kind,
-    createdAt: r.created_at,
-    updatedAt: r.updated_at,
+    createdAt: normalizeTimestamp(r.created_at),
+    updatedAt: normalizeTimestamp(r.updated_at),
   });
 }
 function toSnapshot(r: Row): MetricSnapshot {
@@ -234,7 +235,7 @@ function toSnapshot(r: Row): MetricSnapshot {
     periodEnd: r.period_end,
     metrics: r.metrics,
     generatedBy: r.generated_by,
-    createdAt: r.created_at,
+    createdAt: normalizeTimestamp(r.created_at),
   });
 }
 function toWorkflowOutcome(r: Row): WorkflowOutcome {
@@ -245,7 +246,7 @@ function toWorkflowOutcome(r: Row): WorkflowOutcome {
     outcomeType: r.outcome_type,
     summary: r.summary,
     metrics: r.metrics ?? {},
-    createdAt: r.created_at,
+    createdAt: normalizeTimestamp(r.created_at),
   });
 }
 

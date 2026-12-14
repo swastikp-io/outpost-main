@@ -16,6 +16,7 @@ import {
   type WorkspaceRole,
   type WorkspaceSettings,
 } from "@outpost/shared";
+import { toNullableIsoTimestamp } from "../timestamps.js";
 import { OnboardingDomainError } from "./errors.js";
 import type { OnboardingStore, SaveOnboardingStepOptions } from "./store.js";
 
@@ -85,10 +86,10 @@ function invitationStatus(row: InvitationRow, nowMs: number): WorkspaceInvitatio
 }
 
 function invitationFromRow(row: InvitationRow, nowMs = Date.now()): WorkspaceInvitation {
-  const expiresAt = toIsoTimestamp(row.expires_at) ?? row.expires_at;
-  const acceptedAt = toIsoTimestamp(row.accepted_at);
-  const revokedAt = toIsoTimestamp(row.revoked_at);
-  const createdAt = toIsoTimestamp(row.created_at) ?? row.created_at;
+  const expiresAt = toNullableIsoTimestamp(row.expires_at) ?? row.expires_at;
+  const acceptedAt = toNullableIsoTimestamp(row.accepted_at);
+  const revokedAt = toNullableIsoTimestamp(row.revoked_at);
+  const createdAt = toNullableIsoTimestamp(row.created_at) ?? row.created_at;
   return WorkspaceInvitationSchema.parse({
     id: row.id,
     workspaceId: row.workspace_id,
@@ -142,13 +143,6 @@ const SECTION_COLUMNS: Record<
 
 function isUniqueViolation(error: unknown): boolean {
   return typeof error === "object" && error !== null && "code" in error && error.code === "23505";
-}
-
-function toIsoTimestamp(value: string | null | undefined): string | null {
-  if (!value) return null;
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) return value;
-  return parsed.toISOString();
 }
 
 function mapOnboardingError(error: unknown): never {
@@ -291,8 +285,8 @@ function stateFromPayload(payload: RpcOnboardingPayload): OnboardingState {
     workspaceName: payload.workspaceName,
     workspaceRole: payload.workspaceRole,
     profileInitialized: company.profile_initialized,
-    initializedAt: toIsoTimestamp(company.initialized_at),
-    updatedAt: toIsoTimestamp(company.updated_at),
+    initializedAt: toNullableIsoTimestamp(company.initialized_at),
+    updatedAt: toNullableIsoTimestamp(company.updated_at),
     identity: identityRecordFromRow(company),
     product: sectionRecordFromRow(context, 3),
     icp: sectionRecordFromRow(context, 4),
@@ -396,7 +390,7 @@ export class SupabaseOnboardingStore implements OnboardingStore {
         (row) => ({
           userId: row.user_id,
           role: row.role,
-          createdAt: toIsoTimestamp(row.created_at) ?? row.created_at,
+          createdAt: toNullableIsoTimestamp(row.created_at) ?? row.created_at,
         }),
       ),
     });
