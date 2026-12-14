@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "InterDisplay", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-none: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 0px;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Canonical Outpost palette */
+  --surface-ink: #221f23;
+  --surface-ink-2: #2a272c;
+  --border-line: #3d3940;
+  --surface-cream: #faf6e4;
+  --surface-cream-2: #f2edd7;
+  --accent-pink: #ff5ea9;
+  --accent-orange: #ff6b2c;
+  --accent-orange-hover: #f25a1b;
+  --dither-peach: #ffa25f;
+  --dither-blush: #ffbcb2;
+  --dither-brown: #5b2e1e;
+
+  /* Legacy semantic tokens, mapped to the cream workspace */
+  --surface-bg: #faf6e4;
+  --surface-card: #f2edd7;
+  --surface-border: #221f23;
+  --text-primary: #221f23;
+  --text-muted: #59535c;
+  --accent-color: #b53c08;
+  --accent-contrast: #221f23;
+  --text-error: #b42318;
+}
+
+/* Dark charcoal surfaces (auth, onboarding wizard, sidebar) remap the legacy
+   semantic tokens so existing token-based components render correctly there. */
+.outpost-dark {
+  color-scheme: dark;
+  --surface-bg: #221f23;
+  --surface-card: #2a272c;
+  --surface-border: #3d3940;
+  --text-primary: #faf6e4;
+  --text-muted: #b3acb5;
+  --accent-color: #ff6b2c;
+  --text-error: #ffa4be;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--accent-orange);
+  }
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+/* Stepped pixel-notch clip-paths replacing rounded corners */
+.pixel-step {
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) 6px,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    6px calc(100% - 6px),
+    0 calc(100% - 6px),
+    0 6px,
+    6px 6px
+  );
+}
+
+.pixel-step-sm {
+  clip-path: polygon(
+    4px 0,
+    calc(100% - 4px) 0,
+    calc(100% - 4px) 4px,
+    100% 4px,
+    100% calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%,
+    4px 100%,
+    4px calc(100% - 4px),
+    0 calc(100% - 4px),
+    0 4px,
+    4px 4px
+  );
+}
+
+/* Focus indicators: 2px pink outline; unclipped wrapper handles focus for clip-path controls.
+   The ink halo backs the pink ring on light surfaces, where pink alone is only ~2.6:1;
+   on dark surfaces the halo blends into the canvas and the pink ring carries alone. */
+:where(a:any-link, button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible,
+.pixel-focus-ring:has(:focus-visible) {
+  outline: 2px solid var(--accent-pink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--surface-ink);
+}
+
+.pixel-focus-ring :focus-visible {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 60;
+  padding: 0.625rem 1rem;
+  background-color: var(--surface-ink);
+  color: var(--surface-cream);
+  border: 1px solid var(--border-line);
+  outline: 2px solid var(--accent-pink);
+  outline-offset: 2px;
+}

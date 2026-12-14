@@ -1,0 +1,14 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+overrides:
+  # Formerly under "pnpm" in package.json; pnpm 11 reads settings here.
+  "@hono/node-server": "^2.1.3"
+
+onlyBuiltDependencies:
+  - esbuild
+  - "@tailwindcss/oxide"
+
+allowBuilds:
+  esbuild: true

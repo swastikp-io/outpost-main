@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <radialGradient id="og-peach" cx="90%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#FFBCB2" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#FFA25F" stop-opacity="0.8" />
+      <stop offset="80%" stop-color="#FF6B2C" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#221F23" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="og-pink" cx="84%" cy="84%" r="46%">
+      <stop offset="0%" stop-color="#FF5EA9" stop-opacity="0.88" />
+      <stop offset="45%" stop-color="#FF6B2C" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#221F23" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dither-band" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="10" height="10" fill="#FF6B2C" fill-opacity="0.7" />
+      <rect x="12" y="12" width="10" height="10" fill="#FFA25F" fill-opacity="0.55" />
+      <rect x="12" y="0" width="10" height="10" fill="#5B2E1E" fill-opacity="0.65" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#221F23" />
+  <rect x="640" y="0" width="560" height="630" fill="url(#dither-band)" opacity="0.55" />
+  <rect width="1200" height="630" fill="url(#og-peach)" />
+  <rect width="1200" height="630" fill="url(#og-pink)" />
+  <rect width="840" height="630" fill="#221F23" opacity="0.86" />
+
+  <!-- Pixel mark + Outpost wordmark -->
+  <path fill="#FF5EA9" d="M84 72h24v10h-10v5h-9v10H84V72z" />
+  <text x="122" y="92" fill="#FAF6E4" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="500" letter-spacing="-0.02em">Outpost</text>
+
+  <!-- Eyebrow -->
+  <rect x="84" y="182" width="10" height="10" fill="#FF5EA9" />
+  <text x="106" y="191" fill="#B3ACB5" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="0.08em">GTM OPERATING SYSTEM · BUILT FOR CLAUDE DESKTOP</text>
+
+  <!-- Hero headline -->
+  <text x="84" y="280" fill="#FAF6E4" font-family="InterDisplay, Inter, system-ui, sans-serif" font-size="72" font-weight="500" letter-spacing="-0.035em">Your entire GTM</text>
+  <text x="84" y="362" fill="#FAF6E4" font-family="InterDisplay, Inter, system-ui, sans-serif" font-size="72" font-weight="500" letter-spacing="-0.035em">function. <tspan fill="#FF5EA9">One</tspan></text>
+  <text x="84" y="444" fill="#FF5EA9" font-family="InterDisplay, Inter, system-ui, sans-serif" font-size="72" font-weight="500" letter-spacing="-0.035em">intelligent outpost.</text>
+
+  <!-- Footer bar -->
+  <line x1="84" y1="530" x2="1116" y2="530" stroke="#3D3940" stroke-width="1" />
+  <text x="84" y="566" fill="#B3ACB5" font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="0.08em">ONE COMPANY CONTEXT · SHARED OVER REMOTE MCP</text>
+</svg>

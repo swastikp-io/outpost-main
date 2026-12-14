@@ -1,0 +1,148 @@
+{
+  "ice_valid": [
+    {
+      "label": "standard_8_8_5",
+      "impact": 8,
+      "confidence": 8,
+      "ease": 5,
+      "expected_ice": 320
+    },
+    {
+      "label": "fractional_bounds",
+      "impact": 7.5,
+      "confidence": 6.5,
+      "ease": 4,
+      "expected_ice": 195
+    },
+    {
+      "label": "zero_floor",
+      "impact": 0,
+      "confidence": 10,
+      "ease": 10,
+      "expected_ice": 0
+    }
+  ],
+  "ice_invalid": [
+    {
+      "label": "confidence_percent_scale_80",
+      "impact": 8,
+      "confidence": 80,
+      "ease": 5
+    },
+    {
+      "label": "impact_above_10",
+      "impact": 11,
+      "confidence": 5,
+      "ease": 5
+    },
+    {
+      "label": "ease_negative",
+      "impact": 5,
+      "confidence": 5,
+      "ease": -1
+    },
+    {
+      "label": "missing_ease",
+      "impact": 8,
+      "confidence": 8
+    },
+    {
+      "label": "boolean_impact",
+      "impact": true,
+      "confidence": 8,
+      "ease": 5
+    }
+  ],
+  "experiment_arms_valid": [
+    {
+      "label": "canonical_significant",
+      "control": { "visitors": 1000, "conversions": 100 },
+      "variant": { "visitors": 1000, "conversions": 130 },
+      "expected_significant": true,
+      "expected_significance_supported": true
+    },
+    {
+      "label": "too_small_for_normal_approx",
+      "control": { "visitors": 5, "conversions": 0 },
+      "variant": { "visitors": 5, "conversions": 5 },
+      "expected_significant": false,
+      "expected_significance_supported": false
+    },
+    {
+      "label": "zero_visitors_arm",
+      "control": { "visitors": 0, "conversions": 0 },
+      "variant": { "visitors": 100, "conversions": 10 },
+      "expected_significant": false,
+      "expected_significance_supported": false
+    }
+  ],
+  "experiment_arms_invalid": [
+    {
+      "label": "conversions_exceed_visitors_control",
+      "control": { "visitors": 10, "conversions": 11 },
+      "variant": { "visitors": 10, "conversions": 5 }
+    },
+    {
+      "label": "conversions_exceed_visitors_variant",
+      "control": { "visitors": 100, "conversions": 10 },
+      "variant": { "visitors": 50, "conversions": 51 }
+    },
+    {
+      "label": "negative_visitors",
+      "control": { "visitors": -1, "conversions": 0 },
+      "variant": { "visitors": 10, "conversions": 1 }
+    },
+    {
+      "label": "negative_conversions",
+      "control": { "visitors": 10, "conversions": -2 },
+      "variant": { "visitors": 10, "conversions": 1 }
+    }
+  ],
+  "business_intelligence_cases": [
+    {
+      "label": "complete_saas_economics",
+      "input": {
+        "periodStart": "2026-11-01",
+        "periodEnd": "2026-11-30",
+        "completeness": "complete",
+        "spend": 4000,
+        "newCustomers": 100,
+        "revenue": 100000,
+        "activeCustomers": 500,
+        "grossMargin": 0.8,
+        "startingCustomers": 500,
+        "churnedCustomers": 25,
+        "mrr": 100000,
+        "visitors": 10000,
+        "conversions": 200
+      },
+      "expected": {
+        "cac": 40.0,
+        "ltv": 3200.0,
+        "mrr": 100000.0,
+        "arr": 1200000.0,
+        "churn_rate": 0.05,
+        "customer_retention": 0.95,
+        "conversion": 0.02,
+        "roas": 25.0
+      }
+    },
+    {
+      "label": "ltv_unavailable_when_margin_missing",
+      "input": {
+        "periodStart": "2026-11-01",
+        "periodEnd": "2026-11-30",
+        "completeness": "complete",
+        "revenue": 50000,
+        "activeCustomers": 250,
+        "startingCustomers": 250,
+        "churnedCustomers": 10
+      },
+      "expected": {
+        "ltv": null,
+        "churn_rate": 0.04,
+        "customer_retention": 0.96
+      }
+    }
+  ]
+}

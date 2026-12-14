@@ -1,0 +1,39 @@
+{
+  "name": "outpost-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Outpost — Claude-powered GTM operating system for AI startups and B2B companies.",
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter ./packages/* --filter ./apps/* build",
+    "dev": "pnpm --filter ./packages/* build && pnpm -r --parallel --filter ./apps/* dev",
+    "dev:api": "pnpm --filter @outpost/api dev",
+    "dev:landing": "pnpm --filter @outpost/landing dev",
+    "dev:web": "pnpm --filter @outpost/web dev",
+    "typecheck": "pnpm -r --filter ./packages/* --filter ./apps/* typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:ts": "pnpm -r --filter ./packages/* --filter ./apps/* test",
+    "test:agents": "uv --directory apps/agents run pytest",
+    "lint:agents": "uv --directory apps/agents run ruff check src tests",
+    "typecheck:agents": "uv --directory apps/agents run mypy src",
+    "verify": "pnpm format:check && pnpm --filter ./packages/* build && pnpm lint && pnpm typecheck && pnpm test:ts && pnpm build && pnpm lint:agents && pnpm typecheck:agents && pnpm test:agents"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "eslint": "^9.21.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^17.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
+    "vitest": "^4.1.12"
+  }
+}
