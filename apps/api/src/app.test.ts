@@ -194,7 +194,7 @@ describe("@outpost/api foundation", () => {
 
     expect(apiVercel).toContain("pnpm --filter @outpost/api build");
     expect(apiVercel).toContain("/api/index");
-    expect(agentsVercel).toContain("/api/index");
+    expect(agentsVercel).toContain("api/index.py");
     expect(webVercel).toContain("pnpm --filter @outpost/web build:deploy");
     expect(webVercel).toContain('"outputDirectory": "dist"');
 
