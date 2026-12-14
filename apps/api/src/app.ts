@@ -291,3 +291,26 @@ export function createApp({
 
   return app;
 }
+
+let cachedProductionApp: Hono<{ Variables: AppVariables }> | undefined;
+
+async function getProductionApp(): Promise<Hono<{ Variables: AppVariables }>> {
+  if (!cachedProductionApp) {
+    const [{ parseApiEnv }, { createProductionApp }] = await Promise.all([
+      import("@outpost/config"),
+      import("./index.js"),
+    ]);
+    cachedProductionApp = createProductionApp(parseApiEnv(globalThis.process.env));
+  }
+  return cachedProductionApp;
+}
+
+// Default export for Vercel's zero-config Hono runtime; lazy so importing
+// createApp in unit tests never triggers production env parsing.
+const vercelApp = new Hono();
+vercelApp.all("*", async (c) => {
+  const app = await getProductionApp();
+  return app.fetch(c.req.raw);
+});
+
+export default vercelApp;
