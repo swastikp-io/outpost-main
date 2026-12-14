@@ -25,7 +25,7 @@ services:
   - type: web
     name: outpost-api
     runtime: node
-    plan: starter
+    plan: free
     region: oregon
     rootDir: .
     buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @outpost/shared build && pnpm --filter @outpost/config build && pnpm --filter @outpost/api build
@@ -57,20 +57,21 @@ services:
         sync: false
       - key: AGENTS_SERVICE_URL
         fromService:
-          type: pserv
+          type: web
           name: outpost-agents
-          property: hostport
+          property: url
       - key: AGENTS_INTERNAL_TOKEN
         generateValue: true
 
-  - type: pserv
+  - type: web
     name: outpost-agents
     runtime: python
-    plan: starter
+    plan: free
     region: oregon
     rootDir: apps/agents
     buildCommand: pip install --upgrade pip && pip install .
     startCommand: uvicorn outpost_agents.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
     envVars:
       - key: AGENTS_ENV
         value: production
