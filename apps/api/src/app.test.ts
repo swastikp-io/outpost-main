@@ -193,7 +193,7 @@ describe("@outpost/api foundation", () => {
     expect(fs.existsSync(path.join(repoRoot, "apps/agents/requirements.txt"))).toBe(true);
 
     expect(apiVercel).toContain("pnpm --filter @outpost/api build");
-    expect(apiVercel).toContain("/api/index");
+    expect(apiVercel).toContain("api/index.mjs");
     expect(agentsVercel).toContain("api/index.py");
     expect(webVercel).toContain("pnpm --filter @outpost/web build:deploy");
     expect(webVercel).toContain('"outputDirectory": "dist"');
