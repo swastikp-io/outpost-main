@@ -175,7 +175,7 @@ describe("@outpost/api foundation", () => {
       body,
       // Node's Request requires this flag for streaming request bodies.
       duplex: "half",
-    });
+    } as RequestInit);
     expect(res.status).toBe(413);
   });
 
