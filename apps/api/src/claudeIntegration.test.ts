@@ -168,9 +168,20 @@ describe("Claude Desktop integration (workflows A–D)", () => {
       ? (initText.split("\n").find((line) => line.startsWith("data:")) ?? "").slice(5).trim()
       : initText;
     const initBody = JSON.parse(initJsonText) as {
-      result?: { instructions?: string; serverInfo?: { name: string } };
+      result?: {
+        instructions?: string;
+        serverInfo?: { name: string; icons?: { src: string; mimeType?: string }[] };
+      };
     };
     expect(initBody.result?.serverInfo?.name).toBe("outpost-remote-mcp");
+    expect(initBody.result?.serverInfo?.icons).toEqual([
+      { src: "http://localhost:8787/mcp/icon.png", mimeType: "image/png" },
+    ]);
+    const iconRes = await fetch(`${stack.base}/mcp/icon.png`);
+    expect(iconRes.status).toBe(200);
+    expect(iconRes.headers.get("content-type")).toBe("image/png");
+    const iconBytes = new Uint8Array(await iconRes.arrayBuffer());
+    expect(Array.from(iconBytes.slice(0, 4))).toEqual([0x89, 0x50, 0x4e, 0x47]);
     expect(initBody.result?.instructions).toContain("never invent company metrics");
     expect(initBody.result?.instructions).toContain("get_company_context");
     expect(initBody.result?.instructions).toContain("explicit user approval");

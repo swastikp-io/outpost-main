@@ -120,6 +120,10 @@ export function registerOutpostPrompts(server: McpServer): void {
   );
 }
 
+export interface OutpostMcpServerOptions {
+  iconUrl?: string;
+}
+
 /**
  * Creates an Outpost MCP server instance. When tool deps are supplied, all
  * business tools are registered; handlers capture the authenticated
@@ -127,11 +131,15 @@ export function registerOutpostPrompts(server: McpServer): void {
  * client-supplied company id. Without deps this returns a bare server,
  * which keeps unit tests for the boundary light.
  */
-export function createOutpostMcpServer(deps?: McpToolDeps): McpServer {
+export function createOutpostMcpServer(
+  deps?: McpToolDeps,
+  options?: OutpostMcpServerOptions,
+): McpServer {
   const server = new McpServer(
     {
       name: OUTPOST_MCP_BOUNDARY.serverName,
       version: OUTPOST_MCP_BOUNDARY.version,
+      ...(options?.iconUrl ? { icons: [{ src: options.iconUrl, mimeType: "image/png" }] } : {}),
     },
     { instructions: OUTPOST_SERVER_INSTRUCTIONS },
   );

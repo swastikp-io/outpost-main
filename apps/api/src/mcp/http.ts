@@ -9,6 +9,7 @@ import type { AnalyticsService } from "../analytics/service.js";
 import type { SuggestionService } from "../suggestions/service.js";
 import type { WorkflowOrchestrator } from "../workflows/orchestrator.js";
 import { createOutpostMcpServer } from "./boundary.js";
+import { OUTPOST_MCP_ICON_PNG } from "./icon.js";
 import type { McpAuditRecord } from "./tools.js";
 
 export const MCP_PRINCIPAL_RATE_LIMIT = {
@@ -115,17 +116,21 @@ export async function handleMcpRequest(c: McpContext, deps: McpHttpDeps): Promis
     });
   }
 
-  const server = createOutpostMcpServer({
-    content: deps.content,
-    onboarding: deps.onboarding,
-    memory: deps.memory,
-    principal,
-    workflows: deps.workflows,
-    suggestions: deps.suggestions,
-    analytics: deps.analytics,
-    logEvent: deps.logSecurityEvent,
-    recordAudit: deps.recordAudit,
-  });
+  const iconUrl = `${deps.issuer.replace(/\/+$/, "")}/mcp/icon.png`;
+  const server = createOutpostMcpServer(
+    {
+      content: deps.content,
+      onboarding: deps.onboarding,
+      memory: deps.memory,
+      principal,
+      workflows: deps.workflows,
+      suggestions: deps.suggestions,
+      analytics: deps.analytics,
+      logEvent: deps.logSecurityEvent,
+      recordAudit: deps.recordAudit,
+    },
+    { iconUrl },
+  );
   // SDK 1.32 deprecates built-in DNS-rebinding options in favor of external
   // middleware; validate Host/Origin here before handing off to the transport.
   const host = c.req.header("host") ?? "";
@@ -157,5 +162,14 @@ export function registerMcpRoutes(
     ...deps,
     limiter: deps.limiter ?? createMcpPrincipalRateLimiter(),
   };
+  app.get("/mcp/icon.png", () => {
+    return new Response(OUTPOST_MCP_ICON_PNG, {
+      status: 200,
+      headers: {
+        "Content-Type": "image/png",
+        "Cache-Control": "public, max-age=86400",
+      },
+    });
+  });
   app.all("/mcp", async (c) => handleMcpRequest(c, resolvedDeps));
 }
