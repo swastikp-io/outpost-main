@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "pnpm install --frozen-lockfile --prod=false",
   "buildCommand": "pnpm --filter @outpost/shared build && pnpm --filter @outpost/config build && pnpm --filter @outpost/api build",
   "rewrites": [
     {
