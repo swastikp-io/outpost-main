@@ -71,7 +71,6 @@ services:
     rootDir: apps/agents
     buildCommand: pip install --upgrade pip && pip install .
     startCommand: uvicorn outpost_agents.main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /healthz
     envVars:
       - key: AGENTS_ENV
         value: production
